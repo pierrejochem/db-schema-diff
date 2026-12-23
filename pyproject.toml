@@ -41,7 +41,7 @@ dev = [
   "build>=1.2",
   # Also in the `ssh` extra, which is what users install. Here as well so the tunnel is covered by
   # the unit job rather than skipped in the one environment that runs it.
-  "paramiko>=3,<4",
+  "paramiko>=3,<6",
 ]
 gui = [
   # Every slint Python release is a pre-release; the pin is explicit so an install cannot
@@ -53,7 +53,7 @@ gui = [
 # in `cryptography`, and most configurations connect directly. A config that names an `ssh:` block
 # without this installed fails with a config error naming the extra, not an ImportError.
 ssh = [
-  "paramiko>=3,<4",
+  "paramiko>=3,<6",
 ]
 # Kept out of `dev` on purpose: compiling needs a C toolchain, takes minutes, and no test or CI
 # job needs it. `make exe` installs it on demand.
